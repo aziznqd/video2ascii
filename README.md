@@ -1,76 +1,92 @@
 # 🎬 Video2ASCII
 
-> 🚀 Turn ordinary videos into real-time ASCII animations directly in your terminal!
+Convert video files into animated ASCII art directly in your terminal using Python.
 
-**Video2ASCII** is a Python project that converts video files into ASCII animations by processing individual video frames, analyzing pixel brightness, and mapping brightness values to text characters.
+Video2ASCII extracts individual video frames, analyzes pixel brightness, and converts each frame into ASCII characters. By displaying the converted frames sequentially, it recreates the original video as a terminal animation.
 
-Instead of displaying a traditional video, the program recreates every frame using a gradient of 9 characters (` .:-=+*#%`), creating an animated ASCII representation of the original video directly in the terminal.
+## ✨ Features
 
-## ⚙️ How It Works
+- 🎥 Load and process video files.
+- 🎞️ Extract frames sequentially.
+- 📏 Resize frames for terminal display.
+- 💡 Calculate weighted pixel brightness.
+- 🔤 Convert pixels into ASCII characters.
+- ⏱️ Maintain playback speed using the original video FPS.
+- 🖥️ Display animated ASCII frames in the terminal.
 
-The conversion process consists of 7 steps:
+## 🛠️ Installation
 
-1. 📂 **Video Loading** — OpenCV (`cv2`) loads the video file and provides access to its individual frames.
+**1. Clone the repository**
 
-2. 🎞️ **Frame Extraction** — The program reads the video frame by frame, extracting each image sequentially.
+```bash
+git clone https://github.com/USERNAME/Video2ASCII.git
+cd Video2ASCII
+```
 
-3. 📏 **Frame Resizing** — Each frame is resized to 1/8 of its original width and height to make it fit better inside the terminal.
+**2. Install dependencies**
 
-4. 🎨 **Color Conversion** — OpenCV converts frames from BGR to RGB format to ensure consistent color-channel interpretation.
+```bash
+pip install opencv-python numpy
+```
 
-5. 💡 **Brightness Calculation** — Each pixel's brightness is calculated using a weighted grayscale formula:
+**3. Add your video**
 
-   \[
-   B = 0.299R + 0.587G + 0.114B
-   \]
+Place your video inside the project directory and name it `video.mp4`, or change the filename in the source code.
 
-   This accounts for the human eye's different sensitivity to red, green, and blue.
+**4. Run the project**
 
-6. 🔤 **Character Mapping** — Every brightness value is mapped to one of the 9 characters in the ASCII gradient. Darker pixels receive denser characters, while brighter pixels receive lighter ones.
+```bash
+python main.py
+```
 
-7. 🖥️ **Terminal Animation** — The previous frame is cleared, and the newly generated ASCII frame is printed. A time delay based on the video's original FPS helps maintain playback speed.
+## ⚙️ Main Code Aspects
 
-## 📚 Libraries Used
-
-| Library | Purpose |
+| Component | Description |
 |---|---|
-| **OpenCV (cv2)** 🎥 | Loading video files, extracting frames, resizing images, and converting color spaces. |
-| **NumPy** 🔢 | Processing pixel arrays and calculating weighted brightness values. |
-| **OS** 💻 | Clearing the terminal between frames to create the animation effect. |
-| **Time** ⏱️ | Controlling frame playback timing using the video's FPS. |
+| `cv2.VideoCapture()` | Opens the video and provides access to its frames. |
+| `cap.read()` | Extracts video frames one by one. |
+| `cv2.resize()` | Resizes frames to fit the terminal. |
+| `cv2.cvtColor()` | Converts frames from BGR to RGB format. |
+| Brightness Formula | Calculates weighted brightness using RGB values. |
+| `symbols` | Defines the ASCII character gradient. |
+| `os.system("clear")` | Clears the terminal before displaying the next frame. |
+| `CAP_PROP_FPS` | Retrieves the video's original frame rate. |
+| `time.sleep()` | Controls the delay between frames. |
 
-## 🛠️ Technologies & Concepts
+## 💡 Brightness Calculation
 
-- 🐍 Python
-- 🎥 Video Processing
-- 🖼️ Image Processing
-- 🔢 NumPy Arrays
-- 💡 Pixel Brightness Analysis
-- 🎨 Grayscale Conversion
-- 🔤 ASCII Character Mapping
-- 🎞️ Frame-by-Frame Processing
-- ⏱️ FPS & Playback Timing
-- 🖥️ Terminal Animation
+Each pixel's brightness is calculated using a weighted RGB formula:
 
-## 🎛️ Configuration
+\[
+B = 0.299R + 0.587G + 0.114B
+\]
 
-The project has several configurable parameters:
+This accounts for human visual sensitivity to different color channels.
 
-- `symbols = " .:-=+*#%"` — Defines the 9-character brightness gradient.
-- `square_size = 1` — Determines the pixel region used for brightness calculations. A value of 1 means each pixel is processed individually.
-- `width / 8` and `height / 8` — Reduce the original video resolution to make the ASCII output more manageable in the terminal.
-- `delay = 1 / fps` — Calculates the time between frames to maintain the original video's playback speed.
+## 🎛️ Customization
 
-## 🎯 Project Goal
+You can modify these parameters to control the output:
 
-I developed this project to explore video processing and understand how continuous visual content can be represented using text characters.
+```python
+symbols = " .:-=+*#%"
+square_size = 1
 
-Unlike Image2ASCII, which processes a single image, Video2ASCII handles an entire video by extracting, processing, and displaying frames sequentially.
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) / 8)
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) / 8)
+```
 
-I implemented the conversion logic myself, combining OpenCV and NumPy to handle frame extraction, pixel manipulation, brightness calculations, character mapping, and playback timing.
+- **`symbols`:** Changes the character gradient.
+- **`square_size`:** Controls the number of pixels processed together.
+- **Frame dimensions:** Control the ASCII video's resolution and terminal space usage.
+- **FPS delay:** Determines the playback timing.
 
-**The idea was to take something as complex as a moving video and recreate it using nothing but pixels, mathematics, and text characters.** 🔥
+## 📚 Libraries
+
+- **OpenCV** — Video loading, frame extraction, resizing, and color conversion.
+- **NumPy** — Pixel processing and brightness calculations.
+- **OS** — Terminal management.
+- **Time** — Frame playback timing.
 
 ---
 
-⭐ If you find this project interesting, feel free to explore the code!
+⭐ Feel free to explore, experiment, and improve the project!
